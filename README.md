@@ -1,0 +1,75 @@
+# Cisco CCNA (200-301 v1.1) — CML Lab Portfolio & Study Log
+
+![Cisco CCNA](https://img.shields.io/badge/Certification-CCNA%20200--301%20v1.1-1BA0D7?style=flat-square&logo=cisco&logoColor=white)
+![Lab Environment](https://img.shields.io/badge/Lab%20Platform-Cisco%20Modeling%20Labs%20(CML)-049FD9?style=flat-square)
+![Exam Date](https://img.shields.io/badge/Target%20Exam-Dec%2016%2C%202026-274E13?style=flat-square)
+
+Hands-on networking labs, router/switch configurations, troubleshooting notes, and CLI reference guides built during a structured 23-day sprint for the **Cisco CCNA (200-301 v1.1)** exam.
+
+---
+
+## Repository Structure
+
+```text
+.
+├── README.md                  # Study tracker and lab index
+├── cheatsheets/               # Concise CLI references & exam quick-reference tables
+├── labs/                      # Individual CML labs (README, topology.yaml, configs/*.cfg)
+└── troubleshooting-log.md     # Real issues encountered during labs and root-cause fixes
+```
+
+---
+
+## 23-Day Study & Lab Tracker (Nov 23 – Dec 15, 2026)
+
+### Week 1: Layer 2 Switching & Routing Foundations
+| Day | Date | Topic | Lab / Artifact | Status |
+|---|---|---|---|---|
+| 01 | Nov 23 (Mon) | IOS Basics, VLANs, 802.1Q Trunking, SSHv2, CDP/LLDP | [01-vlan-trunking-ssh](./labs/01-vlan-trunking-ssh/README.md) | ⬜ Todo |
+| 02 | Nov 24 (Tue) | EtherChannel (LACP / PAgP) | `02-etherchannel` | ⬜ Todo |
+| 03 | Nov 25 (Wed) | STP & Rapid PVST+ (Root Bridge, PortFast, BPDU Guard) | `03-stp-rstp` | ⬜ Todo |
+| 04 | Nov 26 (Thu) | L2 Security (Port Security, DHCP Snooping, DAI) | `04-l2-security` | ⬜ Todo |
+| 05 | Nov 27 (Fri) | L2 Troubleshooting & Verification Sprint | `05-l2-troubleshooting` | ⬜ Todo |
+| 06 | Nov 28 (Sat) | Inter-VLAN Routing (ROAS & L3 Switch SVI) | `06-intervlan-routing` | ⬜ Todo |
+| 07 | Nov 29 (Sun) | Static Routing, Default Routes & Floating Static | `07-static-routing` | ⬜ Todo |
+
+### Week 2: IPv6, OSPF, FHRP, ACLs & NAT
+| Day | Date | Topic | Lab / Artifact | Status |
+|---|---|---|---|---|
+| 08 | Nov 30 (Mon) | IPv6 Addressing, EUI-64 & SLAAC (Dual-Stack) | `08-ipv6-addressing` | ⬜ Todo |
+| 09 | Dec 01 (Tue) | IPv6 Static Routing (GUA & Link-Local) & NDP | `09-ipv6-routing` | ⬜ Todo |
+| 10 | Dec 02 (Wed) | OSPFv2 Single Area — Base Config & Router-ID | `10-ospf-basics` | ⬜ Todo |
+| 11 | Dec 03 (Thu) | OSPFv2 — DR/BDR, Cost Tuning & Default Route | `11-ospf-tuning` | ⬜ Todo |
+| 12 | Dec 04 (Fri) | FHRP — HSRP Failover with OSPF | `12-hsrp-fhrp` | ⬜ Todo |
+| 13 | Dec 05 (Sat) | Standard & Extended ACLs (Numbered & Named) | `13-acl-filtering` | ⬜ Todo |
+| 14 | Dec 06 (Sun) | Static NAT, Dynamic NAT & PAT (Overload) | `14-nat-pat` | ⬜ Todo |
+
+### Week 3: IP Services, Wireless, Automation & Full Simulation
+| Day | Date | Topic | Lab / Artifact | Status |
+|---|---|---|---|---|
+| 15 | Dec 07 (Mon) | DHCP Server/Relay, NTP, Syslog, SNMP & QoS | `15-ip-services` | ⬜ Todo |
+| 16 | Dec 08 (Tue) | Wireless Architecture, CAPWAP & Cisco WLC | `cheatsheets/` (Theory) | ⬜ Todo |
+| 17 | Dec 09 (Wed) | Enterprise Architectures, AAA & VPNs | `cheatsheets/` (Theory) | ⬜ Todo |
+| 18 | Dec 10 (Thu) | SDN, REST APIs, JSON, Ansible/Terraform & AI/ML (v1.1) | `cheatsheets/` (Theory) | ⬜ Todo |
+| 19 | Dec 11 (Fri) | **Capstone Mega-Lab (10–14 CML Nodes)** | `19-enterprise-megalab` | ⬜ Todo |
+| 20 | Dec 12 (Sat) | Practice Exam #1 (120 min) & Gap Analysis | Mock Exam Log | ⬜ Todo |
+| 21 | Dec 13 (Sun) | Weak-Area Remediation & Timed Troubleshooting | `21-tshoot-drills` | ⬜ Todo |
+
+### Final Push
+| Day | Date | Topic | Lab / Artifact | Status |
+|---|---|---|---|---|
+| 22 | Dec 14 (Mon) | Practice Exam #2 (120 min) & Pacing Check | Mock Exam Log | ⬜ Todo |
+| 23 | Dec 15 (Tue) | Light Quick-Reference Review & Rest | [exam-quick-reference.md](./cheatsheets/exam-quick-reference.md) | ⬜ Todo |
+
+---
+
+## CLI Cheatsheets
+- [01 — IOS Basics & SSHv2](./cheatsheets/01-ios-basics-ssh.md)
+- [02 — Layer 2 Switching, EtherChannel, STP & L2 Security](./cheatsheets/02-l2-switching-stp.md)
+- [03 — Routing, OSPFv2, IPv6 & HSRP](./cheatsheets/03-routing-ospf-ipv6.md)
+- [04 — ACLs, NAT/PAT & IP Services](./cheatsheets/04-acl-nat-services.md)
+- [Exam Quick Reference (AD, Timers, Ports, Syslog, IPv6)](./cheatsheets/exam-quick-reference.md)
+
+## Lab Environment
+- **Platform:** Cisco Modeling Labs (CML Personal, up to 20 nodes)
+- **Images Used:** `IOSv`, `IOSvL2`, `Alpine Linux`
