@@ -81,4 +81,73 @@ When a switch receives a frame with an **unknown source MAC** and **unknown dest
 1. **Learn:** records the source MAC → `Gi0/1` (VLAN 10) in the MAC address table (default aging: 300 s).
 2. **Flood:** forwards the frame out **all ports in VLAN 10 and trunks allowing VLAN 10, EXCEPT the ingress port (`Gi0/1`)**.
 
-**Verification:** `show mac address-table dynamic`
+**Verification:** `show mac address-table dynamic`---
+
+## EtherChannel (LACP & PAgP)
+
+**L2 EtherChannel Configuration:**
+```cisco
+! 1. Shut down member ports first to avoid transient mismatches / err-disable
+interface range GigabitEthernet0/0 - 1
+ shutdown
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,99,999
+ switchport nonegotiate
+ channel-group 1 mode active              ! LACP: active/passive | PAgP: desirable/auto | Static: on
+
+! 2. Configure logical Port-Channel interface
+interface Port-channel1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,99,999
+ switchport nonegotiate
+
+! 3. Bring member ports back up
+interface range GigabitEthernet0/0 - 1
+ no shutdown
+
+! Global load-balancing method (NOTE: "port-channel", not "etherchannel")
+port-channel load-balance src-dst-ip
+```
+
+**L3 (Routed) EtherChannel Configuration:**
+```cisco
+interface range GigabitEthernet0/0 - 1
+ no switchport
+ channel-group 1 mode active
+
+interface Port-channel1
+ no switchport
+ ip address 10.0.0.1 255.255.255.252
+```
+
+**Negotiation Matrix:**
+| Protocol | Mode A | Mode B | Forms EtherChannel? |
+|---|---|---|---|
+| **LACP** (802.3ad) | `active` | `active` or `passive` | **Yes** |
+| **LACP** (802.3ad) | `passive` | `passive` | **No** |
+| **PAgP** (Cisco) | `desirable` | `desirable` or `auto` | **Yes** |
+| **PAgP** (Cisco) | `auto` | `auto` | **No** |
+| **Static** | `on` | `on` | **Yes** |
+| **Mismatch** | `on` | `active` / `desirable` / `passive` / `auto` | **NO! (`on` disables negotiation protocols)** |
+
+**Mandatory Port Matching Criteria:**
+1. Speed & Duplex
+2. Switchport mode (`access` vs `trunk`) and DTP settings (`nonegotiate`)
+3. Access VLAN (if access) OR Native VLAN + Allowed VLAN list (if trunk)
+4. STP port settings (cost, priority, PortFast)
+
+**Verification & Key Flags:**
+- `show etherchannel summary`
+  - **`SU`** — Layer 2, in use | **`RU`** — Layer 3, in use
+  - **`P`** — Bundled in port-channel | **`I`** — Stand-alone | **`s`** — Suspended | **`H`** — Hot-standby (LACP only) | **`D`** — Down
+- `show interfaces trunk` — shows `Po1`, `Po2` instead of physical member ports
+- `show etherchannel load-balance` — shows active hashing algorithm
+
+**CCNA Exam Gotchas:**
+- **LACP Link Limits:** max **8 active** links + up to **8 hot-standby (`H`)** = **16 total** ports per group (PAgP max: **8**, no hot-standby).
+- **Single-Flow Bandwidth:** A single TCP session between two hosts hashes to **one physical link** (e.g., max 1 Gbps on a 2×1 Gbps bundle) to prevent out-of-order packets. Aggregate bandwidth benefits multiple concurrent flows.
+- **Subnetting reminder (`</24`):** Always calculate usable hosts as $2^{32 - \text{prefix}} - 2$ (e.g., `/19` has $2^{13} - 2 = 8190$ hosts, not $32 - 2$).

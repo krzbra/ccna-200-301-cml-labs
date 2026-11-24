@@ -26,4 +26,20 @@ A running log of real configuration issues, protocol mismatches, and lab quirks 
 
 - **Symptom:** After generating a 2048-bit RSA keypair, `show ip ssh` displayed `SSH Enabled - version 1.99`.
 - **Root Cause:** Cisco IOS defaults to SSHv1/v2 compatibility mode (`1.99`) until version 2 is explicitly enforced.
-- **Resolution:** Added `ip ssh version 2` in global configuration mode across `SW1`, `SW2`, and `SW3`, then verified `SSH Enabled - version 2.0` and saved config (`wr`).
+- **Resolution:** Added `ip ssh version 2` in global configuration mode across `SW1`, `SW2`, and `SW3`, then verified `SSH Enabled - version 2.0` and saved config (`wr`).---
+
+## [2026-11-24] Lab 02 — Missing VLAN `999` on Active Trunks After CML Node Wipe
+
+- **Symptom:** After stopping and wiping `SW2` in CML to add extra interfaces for EtherChannel, `show interfaces trunk` showed `10,20,99,999` under *Vlans allowed on trunk*, but only `10,20,99` under *Vlans allowed and active in management domain* and *STP forwarding*.
+- **Root Cause:** Performing **Wipe Node** in CML clears NVRAM and `vlan.dat`. Re-importing `running-config` restored interface/trunk commands, but VLAN definitions (stored separately in `vlan.dat` in default VTP Server mode) were lost and VLAN `999` had not been recreated.
+- **Resolution:** Recreated `vlan 999` (`name NATIVE`) on `SW2` (and verified `show vlan brief` across all switches). Confirmed `10,20,99,999` appeared in all three sections of `show interfaces trunk`.
+- **Takeaway:** Never stop reading `show interfaces trunk` at the first section — comparing *allowed* vs *allowed and active* immediately exposes missing or shut-down VLANs in `vlan.dat`.
+
+---
+
+## [2026-11-24] Lab 02 — EtherChannel Failed to Bundle Cleanly Due to Missing `switchport nonegotiate`
+
+- **Symptom:** Member ports failed to aggregate cleanly into the Port-Channel during initial EtherChannel setup despite matching VLAN and trunk encapsulation settings.
+- **Root Cause:** One physical member interface was missing `switchport nonegotiate` while the paired member port had DTP disabled, causing a configuration consistency mismatch across the bundle.
+- **Resolution:** Audited member interface configs with `show running-config interface <port>` / `show interfaces <port> switchport`, standardized `switchport nonegotiate` across both physical ports and the logical `Port-channel`, and bounced the ports (`shutdown` / `no shutdown`). Both ports transitioned to `(P)` under `Po1(SU)`/`Po2(SU)`.
+- **Takeaway:** Always apply trunk and DTP settings identically via `interface range` while ports are in `shutdown`, then verify every member port shows `(P)` in `show etherchannel summary`.
