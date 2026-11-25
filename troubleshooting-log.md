@@ -43,3 +43,12 @@ A running log of real configuration issues, protocol mismatches, and lab quirks 
 - **Root Cause:** One physical member interface was missing `switchport nonegotiate` while the paired member port had DTP disabled, causing a configuration consistency mismatch across the bundle.
 - **Resolution:** Audited member interface configs with `show running-config interface <port>` / `show interfaces <port> switchport`, standardized `switchport nonegotiate` across both physical ports and the logical `Port-channel`, and bounced the ports (`shutdown` / `no shutdown`). Both ports transitioned to `(P)` under `Po1(SU)`/`Po2(SU)`.
 - **Takeaway:** Always apply trunk and DTP settings identically via `interface range` while ports are in `shutdown`, then verify every member port shows `(P)` in `show etherchannel summary`.
+
+---
+
+## [2026-11-25] Lab 03 — BPDU Guard `err-disabled` Trigger & Recovery Drill (`SW3 Gi0/3`)
+
+- **Symptom:** After enabling `spanning-tree bpduguard enable` on inter-switch trunk `SW3 Gi0/3` (connected to `SW1`), the interface immediately dropped into `err-disabled` state upon receiving a BPDU from `SW1`.
+- **Verification:** Confirmed root cause via `show interfaces status err-disabled` (reason: `bpduguard`).
+- **Resolution:** Removed `no spanning-tree bpduguard enable` from the trunk port, then manually recovered the interface using `shutdown` followed by `no shutdown`. Verified the link returned cleanly to STP forwarding (`Root FWD` for VLAN 10, `Altn BLK` for VLAN 20).
+- **Takeaway:** Unlike `Root Guard` and `Loop Guard` (which auto-recover once the condition clears), a `BPDU Guard` violation stays permanently `err-disabled` until manually bounced (`shut`/`no shut`) or auto-recovered via `errdisable recovery cause bpduguard`.

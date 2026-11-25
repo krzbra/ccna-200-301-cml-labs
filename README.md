@@ -27,7 +27,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 |---|---|---|---|---|
 | 01 | Nov 23 (Mon) | IOS Basics, VLANs, 802.1Q Trunking, SSHv2, CDP/LLDP | [01-vlan-trunking-ssh](./labs/01-vlan-trunking-ssh/README.md) | ✅ Done |
 | 02 | Nov 24 (Tue) | EtherChannel (LACP / PAgP) | [02-etherchannel](./labs/02-etherchannel/README.md) | ✅ Done |
-| 03 | Nov 25 (Wed) | STP & Rapid PVST+ (Root Bridge, PortFast, BPDU Guard) | `03-stp-rstp` | ⬜ Todo |
+| 03 | Nov 25 (Wed) | STP & Rapid PVST+ (Root Bridge, PortFast, BPDU Guard) | [03-stp-rstp](./labs/03-stp-rstp/README.md) | ✅ Done |
 | 04 | Nov 26 (Thu) | L2 Security (Port Security, DHCP Snooping, DAI) | `04-l2-security` | ⬜ Todo |
 | 05 | Nov 27 (Fri) | L2 Troubleshooting & Verification Sprint | `05-l2-troubleshooting` | ⬜ Todo |
 | 06 | Nov 28 (Sat) | Inter-VLAN Routing (ROAS & L3 Switch SVI) | `06-intervlan-routing` | ⬜ Todo |

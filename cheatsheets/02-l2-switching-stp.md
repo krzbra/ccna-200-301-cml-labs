@@ -151,3 +151,72 @@ interface Port-channel1
 - **LACP Link Limits:** max **8 active** links + up to **8 hot-standby (`H`)** = **16 total** ports per group (PAgP max: **8**, no hot-standby).
 - **Single-Flow Bandwidth:** A single TCP session between two hosts hashes to **one physical link** (e.g., max 1 Gbps on a 2×1 Gbps bundle) to prevent out-of-order packets. Aggregate bandwidth benefits multiple concurrent flows.
 - **Subnetting reminder (`</24`):** Always calculate usable hosts as $2^{32 - \text{prefix}} - 2$ (e.g., `/19` has $2^{13} - 2 = 8190$ hosts, not $32 - 2$).
+
+---
+
+## STP & RSTP (Rapid PVST+)
+
+**Configuration:**
+```cisco
+! Enable Rapid PVST+ globally
+spanning-tree mode rapid-pvst
+
+! Root Bridge selection — Macro vs Manual Priority (must be a multiple of 4096)
+spanning-tree vlan 10 root primary        ! Sets 24576 if current root is 32768 (else root - 4096)
+spanning-tree vlan 10 root secondary      ! Always sets 28672
+spanning-tree vlan 20 priority 4096       ! Manual priority (final BID = 4096 + VLAN ID = 4116)
+
+! Per-VLAN port cost tuning (lower cost = preferred path)
+interface GigabitEthernet0/3
+ spanning-tree vlan 10 cost 20
+
+! Edge Port Hardening (PortFast + BPDU Guard)
+interface range GigabitEthernet0/1 - 2
+ spanning-tree portfast edge
+ spanning-tree bpduguard enable
+
+! Global alternative for all access ports
+spanning-tree portfast edge default
+spanning-tree portfast edge bpduguard default
+```
+
+**Root Bridge & Root Port Election Order (MEMORIZE):**
+1. **Root Bridge:** Lowest **Bridge ID** (`Priority + Extended System ID [VLAN]`), tie-breaker = lowest **MAC address**.
+2. **Root Port (on Non-Root Switches — exact 4-step tie-breaker):**
+   1. Lowest cumulative **Root Path Cost**
+   2. Lowest **Sender Bridge ID** (upstream neighbor's BID)
+   3. Lowest **Sender Port ID** (upstream neighbor's port priority `128` + port number — *NOT local port!*)
+   4. Lowest **Local Port ID** (final tie-breaker)
+
+**IEEE 802.1D-1998 Short Path Costs (CCNA Standard — do NOT confuse with OSPF!):**
+| Link Speed | STP Cost (802.1D-1998) |
+|---|---|
+| `10 Mbps` | **`100`** |
+| `100 Mbps` | **`19`** |
+| `1 Gbps` | **`4`** |
+| `10 Gbps` | **`2`** |
+| `2× 1 Gbps EtherChannel` | **`3`** *(NOT halved to 2!)* |
+
+**Classic STP (802.1D) vs RSTP (802.1w) States & Port Roles:**
+- **STP (5 states):** `Disabled` → `Blocking` → `Listening` (15 s) → `Learning` (15 s) → `Forwarding`
+- **RSTP (3 states):** **`Discarding`** *(merges Disabled + Blocking + Listening)* → **`Learning`** → **`Forwarding`** *(IOS still prints `BLK` in `show spanning-tree`)*
+- **`Alternate` vs `Backup` Role (RSTP):**
+  - **`Alternate`:** Backup path to the **Root Bridge** (replaces a failed **Root Port**); receives superior BPDUs from **another switch**.
+  - **`Backup`:** Backup path to the same **shared segment** (replaces a **Designated Port** on the same switch, e.g., via a hub); receives superior BPDUs from **itself**.
+
+**STP Protection Mechanisms:**
+| Feature | Protects Against | Where Enabled | Violation State | Recovery |
+|---|---|---|---|---|
+| **BPDU Guard** | Any BPDU received on an edge/host port (rogue switch) | Access / **PortFast** ports | **`err-disabled`** | Manual (`shut`/`no shut`) or `errdisable recovery` |
+| **Root Guard** | Unauthorized switch taking over Root Bridge (superior BPDU) | **Designated Ports** (facing downstream) | **`root-inconsistent`** | **Automatic** once superior BPDUs stop |
+| **Loop Guard** | Unidirectional link failure causing a blocked port to stop receiving BPDUs | **Non-Designated Ports** (Root & Alternate) | **`loop-inconsistent`** | **Automatic** once BPDUs resume |
+
+**Verification:**
+- `show spanning-tree vlan <id>` — Root ID, Bridge ID (priority + sys-id-ext), port roles (`Root`, `Desg`, `Altn`), states (`FWD`, `BLK`), costs, `Edge` flag
+- `show spanning-tree interface <int> detail` — confirms `portfast edge mode` and `Bpdu guard is enabled`
+- `show spanning-tree summary` — confirms active mode (`rapid-pvst`) and global defaults
+- `show interfaces status err-disabled` — shows reason for err-disabled ports (e.g., `bpduguard`)
+
+**CCNA Exam Gotchas:**
+- **Why priority increments by `4096`:** Bridge Priority is 16 bits, and the lower 12 bits hold the **Extended System ID** (VLAN ID `0–4095` = $2^{12} = 4096$), leaving the upper 4 bits in steps of `4096`.
+- **PortFast without BPDU Guard:** Skips Listening/Learning straight to Forwarding — plugging in a looping switch creates a **temporary L2 loop** before STP reacts to incoming BPDUs. Always pair PortFast with BPDU Guard.
