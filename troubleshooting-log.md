@@ -52,3 +52,21 @@ A running log of real configuration issues, protocol mismatches, and lab quirks 
 - **Verification:** Confirmed root cause via `show interfaces status err-disabled` (reason: `bpduguard`).
 - **Resolution:** Removed `no spanning-tree bpduguard enable` from the trunk port, then manually recovered the interface using `shutdown` followed by `no shutdown`. Verified the link returned cleanly to STP forwarding (`Root FWD` for VLAN 10, `Altn BLK` for VLAN 20).
 - **Takeaway:** Unlike `Root Guard` and `Loop Guard` (which auto-recover once the condition clears), a `BPDU Guard` violation stays permanently `err-disabled` until manually bounced (`shut`/`no shut`) or auto-recovered via `errdisable recovery cause bpduguard`.
+---
+
+## [2026-11-26] Lab 04 — DHCP Pool Troubleshooting & Option 82 Handling with DHCP Snooping
+
+- **Symptom:** Getting DHCP leases delivered from `R1-DHCP` across the L2 switching fabric to `PC1` and `PC2` required extended troubleshooting before `udhcpc` received addresses from `VLAN10_POOL`.
+- **Root Causes / Checklist:** End-to-end DHCP with snooping breaks if any single link in the chain fails: router interface state/IP mismatch with pool network, `SW2 Gi0/3` not assigned to VLAN 10, missing `ip dhcp snooping trust` on the server port or inter-switch trunks, or Cisco IOSvL2 inserting **Option 82** (`giaddr 0.0.0.0`) causing the IOS DHCP server to drop `DHCPDISCOVER`.
+- **Resolution:** Verified `R1-DHCP` pool configuration (`network 10.10.10.0/24`, excluded `.1–.20`), confirmed `SW2 Gi0/3` in VLAN 10 as `Trusted`, applied `no ip dhcp snooping information option` across `SW1`–`SW3`, and verified active binding on `SW1` (`52:54:00:74:7F:BB → 10.10.10.22`).
+- **Takeaway:** Always verify DHCP end-to-end **before** enabling DAI, and trace the trust path hop-by-hop from client port to DHCP server via `show ip dhcp snooping`.
+
+---
+
+## [2026-11-26] Lab 04 — Port Security (`Shutdown` vs `Restrict`) & DAI Spoofing Drills (`SW1`)
+
+- **Symptom (Controlled Drills):**
+  1. Changing MAC address on `PC1` triggered `err-disabled` on `SW1 Gi0/1` (`violation shutdown`, `Security Violation Count: 3`).
+  2. Changing MAC address on `PC3` kept `SW1 Gi0/2` `up/up` while silently dropping unauthorized frames and incrementing `Security Violation Count: 37` (`violation restrict`).
+  3. Manually assigning unauthorized static IP `10.10.10.99/24` on `PC1` triggered DAI drops (`DHCP Drops: 6` in `show ip arp inspection statistics vlan 10`).
+- **Resolution:** Restored original MACs, bounced `SW1 Gi0/1` (`shutdown` / `no shutdown`), and renewed `PC1` lease via `udhcpc -i eth0`. Confirmed `Forwarded: 12` / `DHCP Permits: 5` and full `PC1 ↔ PC2` reachability.
