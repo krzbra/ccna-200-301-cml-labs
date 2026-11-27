@@ -70,3 +70,35 @@ A running log of real configuration issues, protocol mismatches, and lab quirks 
   2. Changing MAC address on `PC3` kept `SW1 Gi0/2` `up/up` while silently dropping unauthorized frames and incrementing `Security Violation Count: 37` (`violation restrict`).
   3. Manually assigning unauthorized static IP `10.10.10.99/24` on `PC1` triggered DAI drops (`DHCP Drops: 6` in `show ip arp inspection statistics vlan 10`).
 - **Resolution:** Restored original MACs, bounced `SW1 Gi0/1` (`shutdown` / `no shutdown`), and renewed `PC1` lease via `udhcpc -i eth0`. Confirmed `Forwarded: 12` / `DHCP Permits: 5` and full `PC1 ↔ PC2` reachability.
+
+---
+
+## [2026-11-27] Lab 05 — CML `vlan.dat` Loss on Lab Cloning & Stale `Edit Config`
+
+- **Symptom:** Cloning previous CML labs or wiping nodes repeatedly reverted switch configs to Day 1 and dropped VLAN definitions (`10`, `20`, `30`, `99`, `999`), requiring daily recreation.
+- **Root Cause:** In default `VTP Server` mode, IOSvL2 stores VLANs in binary `vlan.dat` rather than `running-config`, so CML's `Extract Configurations` omits them. Additionally, running `Extract Configurations` while consoles sit at password/banner prompts fails to overwrite `Edit Config`.
+- **Resolution:** Configured `vtp mode transparent` on `SW1`–`SW3` (saving VLAN definitions directly into `running-config`) and ensured every device console is left at the privileged `#` prompt after `wr` before running **Extract Configurations**.
+- **Takeaway:** Always verify `show running-config | section ^vlan` and inspect the CML **Edit Config** tab before exporting or cloning a lab.
+
+---
+
+## [2026-11-27] Lab 05 — Trunk Allowed-VLAN Overwrite & Native VLAN Mismatch (`SW2 Gi0/0`)
+
+- **Symptom:** Typing `switchport trunk allowed vlan 30` (missing `add`) wiped VLANs `10,20,99,999` from the trunk, while changing Native VLAN to `1` triggered `%CDP-4-NATIVE_VLAN_MISMATCH` and STP `PVID_Inc` blocking.
+- **Resolution:** Restored `switchport trunk native vlan 999` and `switchport trunk allowed vlan 10,20,99,999`, verified `add`/`remove` syntax, and confirmed `0` entries in `show spanning-tree inconsistentports`.
+
+---
+
+## [2026-11-27] Lab 05 — STP Root Guard Trigger & Auto-Recovery (`SW1 Gi0/3`)
+
+- **Symptom:** Lowering VLAN 10 priority to `4096` on `SW3` caused `SW1 Gi0/3` (configured with `spanning-tree guard root`) to immediately block VLAN 10 as `Root Inconsistent` (`show spanning-tree inconsistentports`).
+- **Resolution:** Removed the superior priority on `SW3`. Without issuing `shutdown`/`no shutdown` on `SW1`, Root Guard automatically unblocked the port (`%SPANTREE-2-ROOTGUARD_UNBLOCK: Root guard unblocking port GigabitEthernet0/3 on VLAN0010`).
+- **Takeaway:** Root Guard is configured per-interface, blocks per-VLAN, and auto-recovers as soon as superior BPDUs cease.
+
+---
+
+## [2026-11-27] Lab 05 — Static-IP Server Blocked by DAI (`PC2: 10.10.10.50` on `SW3 Gi0/1`)
+
+- **Symptom:** Assigning static IP `10.10.10.50/24` on `PC2` (untrusted DAI port) caused pings to `10.10.10.1` to fail while `DHCP Drops` incremented to `3` in `show ip arp inspection statistics vlan 10`.
+- **Root Cause:** Static hosts do not perform DORA exchanges and have no entry in the DHCP Snooping Binding Table used by DAI.
+- **Resolution:** Created `arp access-list STATIC_SERVERS` permitting `10.10.10.50` ↔ `5254.00bc.2549`, attached it via `ip arp inspection filter STATIC_SERVERS vlan 10` (omitting `static` so DHCP clients keep working), and verified `ACL Permits: 1` with `0%` ping loss to both `10.10.10.1` and `10.10.10.22`.

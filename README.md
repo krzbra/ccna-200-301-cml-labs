@@ -29,7 +29,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 | 02 | Nov 24 (Tue) | EtherChannel (LACP / PAgP) | [02-etherchannel](./labs/02-etherchannel/README.md) | ✅ Done |
 | 03 | Nov 25 (Wed) | STP & Rapid PVST+ (Root Bridge, PortFast, BPDU Guard) | [03-stp-rstp](./labs/03-stp-rstp/README.md) | ✅ Done |
 | 04 | Nov 26 (Thu) | L2 Security (Port Security, DHCP Snooping, DAI) | [04-l2-security](./labs/04-l2-security/README.md) | ✅ Done |
-| 05 | Nov 27 (Fri) | L2 Troubleshooting & Verification Sprint | `05-l2-troubleshooting` | ⬜ Todo |
+| 05 | Nov 27 (Fri) | L2 Troubleshooting & Week 1 Checkpoint (25/30 — 83.3%) | [05-l2-troubleshooting](./labs/05-l2-troubleshooting/README.md) | ✅ Done |
 | 06 | Nov 28 (Sat) | Inter-VLAN Routing (ROAS & L3 Switch SVI) | `06-intervlan-routing` | ⬜ Todo |
 | 07 | Nov 29 (Sun) | Static Routing, Default Routes & Floating Static | `07-static-routing` | ⬜ Todo |
 

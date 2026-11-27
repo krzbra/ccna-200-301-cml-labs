@@ -104,3 +104,12 @@ ip arp inspection filter STATIC_SERVERS vlan 10
 
 ## Quick Subnetting Reminder
 - **$n$-th subnet formula (counting subnet zero as 1st):** $(n - 1) \times \text{block size}$ (e.g., 4th `/27` subnet in `.0/24` is $(4 - 1) \times 32 = .96$, NOT `.128`).
+
+---
+
+## Week 1 L2 Checkpoint — 5 Quick Exam Reminders
+1. **PAgP vs LACP Modes:** `desirable` / `auto` = **PAgP** (Cisco, same keywords as DTP); `active` / `passive` = **LACP** (IEEE 802.3ad).
+2. **EtherChannel `RU` Flag:** **`R`** = Routed (Layer 3), **`U`** = in Use — requires **`no switchport`** before assigning `channel-group` and IP on `Port-channel`.
+3. **Root Port 4-Step Order:** (1) Lowest Root Path Cost → (2) Lowest **Sender** Bridge ID → (3) Lowest **Sender** Port ID → (4) Lowest **Local** Port ID (*"cost, neighbor twice, local last"*).
+4. **RSTP (802.1w) 3 States:** **`Discarding`** *(replaces Disabled + Blocking + Listening)* → **`Learning`** → **`Forwarding`**.
+5. **DHCP Snooping Untrusted Ports:** Drops **server-originated** messages only (**`OFFER`**, **`ACK`**, **`NAK`**) — client `DISCOVER` and `REQUEST` must pass.
