@@ -102,3 +102,19 @@ A running log of real configuration issues, protocol mismatches, and lab quirks 
 - **Symptom:** Assigning static IP `10.10.10.50/24` on `PC2` (untrusted DAI port) caused pings to `10.10.10.1` to fail while `DHCP Drops` incremented to `3` in `show ip arp inspection statistics vlan 10`.
 - **Root Cause:** Static hosts do not perform DORA exchanges and have no entry in the DHCP Snooping Binding Table used by DAI.
 - **Resolution:** Created `arp access-list STATIC_SERVERS` permitting `10.10.10.50` ↔ `5254.00bc.2549`, attached it via `ip arp inspection filter STATIC_SERVERS vlan 10` (omitting `static` so DHCP clients keep working), and verified `ACL Permits: 1` with `0%` ping loss to both `10.10.10.1` and `10.10.10.22`.
+
+---
+
+## [2026-11-28] Lab 06 — `PC3` Unreachable in VLAN 20 After Lab Cloning (`SW1 Gi0/2` Port Security)
+
+- **Symptom:** During Stage A (ROAS) testing, `R1-DHCP` could ping `PC4` (`10.10.20.12`) at 100%, but `PC3` (`10.10.20.11`) failed all pings in both directions despite `SW1 Gi0/2` showing `up/up`.
+- **Root Cause:** Cloning the CML lab regenerated `PC3`'s MAC address, while `SW1 Gi0/2` retained the previous day's `switchport port-security mac-address sticky` entry in `violation restrict` mode — silently dropping all frames from `PC3` while keeping the port `up/up`.
+- **Resolution:** Cleared the stale sticky MAC on `SW1 Gi0/2` (`clear port-security sticky interface gi0/2` / removed old sticky entry from interface config). `PC3` immediately learned its new MAC and regained full cross-VLAN reachability.
+
+---
+
+## [2026-11-28] Lab 06 — L2 Switch SVIs (`10.10.99.1–.3`) Unreachable from Other VLANs (`IOSvL2` Default `ip routing`)
+
+- **Symptom:** In Stage A (ROAS), `PC1` (`VLAN 10`) could ping `PC3`/`PC4` (`VLAN 20`) and all router subinterfaces, but received `0%` replies from switch management SVIs (`10.10.99.1–.3`) despite `ip default-gateway 10.10.99.254` being configured.
+- **Root Cause:** Cisco `IOSvL2` images in CML ship with **`ip routing` enabled by default**. When `ip routing` is active, IOS ignores `ip default-gateway`, leaving the switches with no return route to `10.10.10.0/24`.
+- **Resolution:** Disabled L3 routing (`no ip routing`) on L2 switches (`SW1`, `SW3`, and temporarily `SW2` during Stage A) and verified `show ip route` displayed `Default gateway is 10.10.99.254`. Pings and `traceroute` from `PC1` to `10.10.99.1` succeeded immediately.
