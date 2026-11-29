@@ -118,3 +118,11 @@ A running log of real configuration issues, protocol mismatches, and lab quirks 
 - **Symptom:** In Stage A (ROAS), `PC1` (`VLAN 10`) could ping `PC3`/`PC4` (`VLAN 20`) and all router subinterfaces, but received `0%` replies from switch management SVIs (`10.10.99.1–.3`) despite `ip default-gateway 10.10.99.254` being configured.
 - **Root Cause:** Cisco `IOSvL2` images in CML ship with **`ip routing` enabled by default**. When `ip routing` is active, IOS ignores `ip default-gateway`, leaving the switches with no return route to `10.10.10.0/24`.
 - **Resolution:** Disabled L3 routing (`no ip routing`) on L2 switches (`SW1`, `SW3`, and temporarily `SW2` during Stage A) and verified `show ip route` displayed `Default gateway is 10.10.99.254`. Pings and `traceroute` from `PC1` to `10.10.99.1` succeeded immediately.
+
+---
+
+## [2026-11-29] Lab 07 — Remote Router (`R3`) Does Not Fail Over Static Route on Upstream Link Failure
+
+- **Symptom:** Shutting down `R1 Gi0/0` immediately triggered `R1`'s Floating Static backup (`[5/0] via 10.0.13.2`), but `R3# show ip route static` continued using its primary route via `10.0.23.1` (`R2`). Return traffic became asymmetric (or blackholed if `R2` lacked a path back to `R1`).
+- **Root Cause:** Standard static routes only monitor the status of the **local exit interface**. Because `R3 Gi0/1` (towards `R2`) remained `up/up`, `R3` had no visibility into the remote `R1–R2` link failure.
+- **Takeaway / Resolution:** Expected architectural limitation of pure static routing. In production, detecting remote failures requires either **IP SLA + Enhanced Object Tracking** bound to the static route or migrating to a dynamic routing protocol with neighbor keepalives (e.g., **OSPFv2**, covered in Lab 08).

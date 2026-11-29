@@ -31,7 +31,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 | 04 | Nov 26 (Thu) | L2 Security (Port Security, DHCP Snooping, DAI) | [04-l2-security](./labs/04-l2-security/README.md) | ✅ Done |
 | 05 | Nov 27 (Fri) | L2 Troubleshooting & Week 1 Checkpoint (25/30 — 83.3%) | [05-l2-troubleshooting](./labs/05-l2-troubleshooting/README.md) | ✅ Done |
 | 06 | Nov 28 (Sat) | Inter-VLAN Routing (ROAS → L3 Switch SVI & Routed Port) | [06-intervlan-routing](./labs/06-intervlan-routing/README.md) | ✅ Done |
-| 07 | Nov 29 (Sun) | Static Routing, Default Routes & Floating Static | `07-static-routing` | ⬜ Todo |
+| 07 | Nov 29 (Sun) | Static Routing, Floating Static (AD), Summary & Default Routes | [07-static-routing](./labs/07-static-routing/README.md) | ✅ Done |
 
 ### Week 2: IPv6, OSPF, FHRP, ACLs & NAT
 | Day | Date | Topic | Lab / Artifact | Status |
