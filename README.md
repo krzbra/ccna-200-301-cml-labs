@@ -36,7 +36,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 ### Week 2: IPv6, OSPF, FHRP, ACLs & NAT
 | Day | Date | Topic | Lab / Artifact | Status |
 |---|---|---|---|---|
-| 08 | Nov 30 (Mon) | IPv6 Addressing, EUI-64 & SLAAC (Dual-Stack) | `08-ipv6-addressing` | ⬜ Todo |
+| 08 | Nov 30 (Mon) | OSPFv2 Single-Area (RID, DR/BDR, Cost, Passive, Default Route) | [08-ospf-single-area](./labs/08-ospf-single-area/README.md) | ✅ Done |
 | 09 | Dec 01 (Tue) | IPv6 Static Routing (GUA & Link-Local) & NDP | `09-ipv6-routing` | ⬜ Todo |
 | 10 | Dec 02 (Wed) | OSPFv2 Single Area — Base Config & Router-ID | `10-ospf-basics` | ⬜ Todo |
 | 11 | Dec 03 (Thu) | OSPFv2 — DR/BDR, Cost Tuning & Default Route | `11-ospf-tuning` | ⬜ Todo |

@@ -126,3 +126,11 @@ A running log of real configuration issues, protocol mismatches, and lab quirks 
 - **Symptom:** Shutting down `R1 Gi0/0` immediately triggered `R1`'s Floating Static backup (`[5/0] via 10.0.13.2`), but `R3# show ip route static` continued using its primary route via `10.0.23.1` (`R2`). Return traffic became asymmetric (or blackholed if `R2` lacked a path back to `R1`).
 - **Root Cause:** Standard static routes only monitor the status of the **local exit interface**. Because `R3 Gi0/1` (towards `R2`) remained `up/up`, `R3` had no visibility into the remote `R1–R2` link failure.
 - **Takeaway / Resolution:** Expected architectural limitation of pure static routing. In production, detecting remote failures requires either **IP SLA + Enhanced Object Tracking** bound to the static route or migrating to a dynamic routing protocol with neighbor keepalives (e.g., **OSPFv2**, covered in Lab 08).
+
+---
+
+## [2026-11-30] Lab 08 — Missing OSPF Adjacency Between `R2` and `R3` (`Subnet Mask Mismatch`)
+
+- **Symptom:** Traffic from `PC1` to `PC2` bypassed `R2` and used the high-cost backup link (`R1–R3`, cost `50`). `show ip ospf neighbor` on `R2` and `R3` showed only `R1`, with no adjacency on `R2 Gi0/1 ↔ R3 Gi0/1` (`10.0.23.0/30`).
+- **Root Cause:** `R2 Gi0/1` was misconfigured with a `/24` subnet mask (`255.255.255.0`) while `R3 Gi0/1` used `/30` (`255.255.255.252`). On Broadcast networks, OSPF verifies the subnet mask inside Hello packets and drops mismatched neighbors.
+- **Resolution:** Corrected `R2 Gi0/1` to `10.0.23.1 255.255.255.252`. The `R2–R3` adjacency immediately transitioned to `FULL`, and traffic shifted to the preferred `R1 → R2 → R3` path (total cost `30`).
