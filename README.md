@@ -38,7 +38,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 |---|---|---|---|---|
 | 08 | Nov 30 (Mon) | OSPFv2 Single-Area (RID, DR/BDR, Cost, Passive, Default Route) | [08-ospf-single-area](./labs/08-ospf-single-area/README.md) | ✅ Done |
 | 09 | Dec 01 (Tue) | IPv6 Addressing (GUA, ULA, Link-Local), EUI-64, SLAAC & Dual-Stack | [09-ipv6-addressing-slaac](./labs/09-ipv6-addressing-slaac/README.md) | ✅ Done |
-| 10 | Dec 02 (Wed) | OSPFv2 Single Area — Base Config & Router-ID | `10-ospf-basics` | ⬜ Todo |
+| 10 | Dec 02 (Wed) | IPv6 Static Routing (Link-Local Floating Static) & OSPFv3 | [10-ipv6-routing-ospfv3](./labs/10-ipv6-routing-ospfv3/README.md) | ✅ Done |
 | 11 | Dec 03 (Thu) | OSPFv2 — DR/BDR, Cost Tuning & Default Route | `11-ospf-tuning` | ⬜ Todo |
 | 12 | Dec 04 (Fri) | FHRP — HSRP Failover with OSPF | `12-hsrp-fhrp` | ⬜ Todo |
 | 13 | Dec 05 (Sat) | Standard & Extended ACLs (Numbered & Named) | `13-acl-filtering` | ⬜ Todo |
