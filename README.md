@@ -40,7 +40,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 | 09 | Dec 01 (Tue) | IPv6 Addressing (GUA, ULA, Link-Local), EUI-64, SLAAC & Dual-Stack | [09-ipv6-addressing-slaac](./labs/09-ipv6-addressing-slaac/README.md) | ✅ Done |
 | 10 | Dec 02 (Wed) | IPv6 Static Routing (Link-Local Floating Static) & OSPFv3 | [10-ipv6-routing-ospfv3](./labs/10-ipv6-routing-ospfv3/README.md) | ✅ Done |
 | 11 | Dec 03 (Thu) | FHRP — HSRP v2, Preemption & WAN Interface Tracking | [11-fhrp-hsrp](./labs/11-fhrp-hsrp/README.md) | ✅ Done |
-| 12 | Dec 04 (Fri) | FHRP — HSRP Failover with OSPF | `12-hsrp-fhrp` | ⬜ Todo |
+| 12 | Dec 04 (Fri) | Standard & Extended ACLs, Sequence Numbers & VTY `access-class` | [12-acl-filtering](./labs/12-acl-filtering/README.md) | ✅ Done |
 | 13 | Dec 05 (Sat) | Standard & Extended ACLs (Numbered & Named) | `13-acl-filtering` | ⬜ Todo |
 | 14 | Dec 06 (Sun) | Static NAT, Dynamic NAT & PAT (Overload) | `14-nat-pat` | ⬜ Todo |
 
