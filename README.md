@@ -41,7 +41,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 | 10 | Dec 02 (Wed) | IPv6 Static Routing (Link-Local Floating Static) & OSPFv3 | [10-ipv6-routing-ospfv3](./labs/10-ipv6-routing-ospfv3/README.md) | ✅ Done |
 | 11 | Dec 03 (Thu) | FHRP — HSRP v2, Preemption & WAN Interface Tracking | [11-fhrp-hsrp](./labs/11-fhrp-hsrp/README.md) | ✅ Done |
 | 12 | Dec 04 (Fri) | Standard & Extended ACLs, Sequence Numbers & VTY `access-class` | [12-acl-filtering](./labs/12-acl-filtering/README.md) | ✅ Done |
-| 13 | Dec 05 (Sat) | Standard & Extended ACLs (Numbered & Named) | `13-acl-filtering` | ⬜ Todo |
+| 13 | Dec 05 (Sat) | IPv4 NAT — Static NAT, Dynamic NAT & PAT (Overload) | [13-nat-pat](./labs/13-nat-pat/README.md) | ✅ Done |
 | 14 | Dec 06 (Sun) | Static NAT, Dynamic NAT & PAT (Overload) | `14-nat-pat` | ⬜ Todo |
 
 ### Week 3: IP Services, Wireless, Automation & Full Simulation
