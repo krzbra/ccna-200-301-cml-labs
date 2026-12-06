@@ -134,3 +134,10 @@ A running log of real configuration issues, protocol mismatches, and lab quirks 
 - **Symptom:** Traffic from `PC1` to `PC2` bypassed `R2` and used the high-cost backup link (`R1–R3`, cost `50`). `show ip ospf neighbor` on `R2` and `R3` showed only `R1`, with no adjacency on `R2 Gi0/1 ↔ R3 Gi0/1` (`10.0.23.0/30`).
 - **Root Cause:** `R2 Gi0/1` was misconfigured with a `/24` subnet mask (`255.255.255.0`) while `R3 Gi0/1` used `/30` (`255.255.255.252`). On Broadcast networks, OSPF verifies the subnet mask inside Hello packets and drops mismatched neighbors.
 - **Resolution:** Corrected `R2 Gi0/1` to `10.0.23.1 255.255.255.252`. The `R2–R3` adjacency immediately transitioned to `FULL`, and traffic shifted to the preferred `R1 → R2 → R3` path (total cost `30`).
+
+---
+
+### [Day 14 — 2026-12-06] NTP Clients Stuck in `.INIT.` / `reach 0` Against Cisco IOSv `ntp master 3`
+* **Symptom:** After configuring `clock set` and `ntp master 3` on `R2`, `R2# show ntp associations` showed `*~127.127.1.1 (reach 377)`, yet `R2# show ntp status` reported `Clock is unsynchronized`, and NTP clients (`R1`, `R3`) remained stuck at `st 16`, `.INIT.`, `reach 0` with `poll 256`.
+* **Root Cause:** In Cisco IOS 15.x (NTPv4), a newly started IOSv router without saved drift calibration enters **`loopfilter state is 'FREQ' (Drift being measured)`** for **900 seconds (15 minutes)** before declaring itself synchronized (`CTRL`). While in `FREQ`, the master marks outgoing NTP replies as unsynchronized, so clients reject it and back off their poll interval.
+* **Fix & Lesson Learned:** Avoid re-running `clock set` or `no ntp master` (which resets the 900s timer). Wait for `ntp uptime` on the master to pass `90000` (1/100s) and transition to `Clock is synchronized` (`CTRL`), then cycle `no ntp server` / `ntp server` on clients to reset the `poll 256` backoff immediately.

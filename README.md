@@ -42,7 +42,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 | 11 | Dec 03 (Thu) | FHRP — HSRP v2, Preemption & WAN Interface Tracking | [11-fhrp-hsrp](./labs/11-fhrp-hsrp/README.md) | ✅ Done |
 | 12 | Dec 04 (Fri) | Standard & Extended ACLs, Sequence Numbers & VTY `access-class` | [12-acl-filtering](./labs/12-acl-filtering/README.md) | ✅ Done |
 | 13 | Dec 05 (Sat) | IPv4 NAT — Static NAT, Dynamic NAT & PAT (Overload) | [13-nat-pat](./labs/13-nat-pat/README.md) | ✅ Done |
-| 14 | Dec 06 (Sun) | Static NAT, Dynamic NAT & PAT (Overload) | `14-nat-pat` | ⬜ Todo |
+| 14 | Dec 06 (Sun) | IP Services — DHCPv4 (Server & Relay), NTP, Syslog, SNMPv2c & LLDP | [14-ip-services](./labs/14-ip-services/README.md) | ✅ Done |
 
 ### Week 3: IP Services, Wireless, Automation & Full Simulation
 | Day | Date | Topic | Lab / Artifact | Status |
