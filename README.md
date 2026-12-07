@@ -47,7 +47,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 ### Week 3: IP Services, Wireless, Automation & Full Simulation
 | Day | Date | Topic | Lab / Artifact | Status |
 |---|---|---|---|---|
-| 15 | Dec 07 (Mon) | DHCP Server/Relay, NTP, Syslog, SNMP & QoS | `15-ip-services` | ⬜ Todo |
+| 15 | Dec 07 (Mon) | Week 2 Partial Exam (26/40), Interface Diagnostics, Voice VLAN & QoS | [13-week2-review-and-diagnostics](./cheatsheets/13-week2-review-and-diagnostics.md) | ✅ Done |
 | 16 | Dec 08 (Tue) | Wireless Architecture, CAPWAP & Cisco WLC | `cheatsheets/` (Theory) | ⬜ Todo |
 | 17 | Dec 09 (Wed) | Enterprise Architectures, AAA & VPNs | `cheatsheets/` (Theory) | ⬜ Todo |
 | 18 | Dec 10 (Thu) | SDN, REST APIs, JSON, Ansible/Terraform & AI/ML (v1.1) | `cheatsheets/` (Theory) | ⬜ Todo |
