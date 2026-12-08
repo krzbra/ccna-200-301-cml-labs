@@ -48,7 +48,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 | Day | Date | Topic | Lab / Artifact | Status |
 |---|---|---|---|---|
 | 15 | Dec 07 (Mon) | Week 2 Partial Exam (26/40), Interface Diagnostics, Voice VLAN & QoS | [13-week2-review-and-diagnostics](./cheatsheets/13-week2-review-and-diagnostics.md) | ✅ Done |
-| 16 | Dec 08 (Tue) | Wireless Architecture, CAPWAP & Cisco WLC | `cheatsheets/` (Theory) | ⬜ Todo |
+| 16 | Dec 08 (Tue) | Wireless Fundamentals — Split-MAC, CAPWAP, FlexConnect, RF & WPA2/WPA3 | [14-wireless-fundamentals](./cheatsheets/14-wireless-fundamentals.md) | ✅ Done |
 | 17 | Dec 09 (Wed) | Enterprise Architectures, AAA & VPNs | `cheatsheets/` (Theory) | ⬜ Todo |
 | 18 | Dec 10 (Thu) | SDN, REST APIs, JSON, Ansible/Terraform & AI/ML (v1.1) | `cheatsheets/` (Theory) | ⬜ Todo |
 | 19 | Dec 11 (Fri) | **Capstone Mega-Lab (10–14 CML Nodes)** | `19-enterprise-megalab` | ⬜ Todo |
