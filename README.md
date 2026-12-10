@@ -50,8 +50,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 | 15 | Dec 07 (Mon) | Week 2 Partial Exam (26/40), Interface Diagnostics, Voice VLAN & QoS | [13-week2-review-and-diagnostics](./cheatsheets/13-week2-review-and-diagnostics.md) | ✅ Done |
 | 16 | Dec 08 (Tue) | Wireless Fundamentals — Split-MAC, CAPWAP, FlexConnect, RF & WPA2/WPA3 | [14-wireless-fundamentals](./cheatsheets/14-wireless-fundamentals.md) | ✅ Done |
 | 17 | Dec 09 (Wed) | Network Architecture (3-Tier, Spine-Leaf, Cloud) & Enterprise Security (AAA, VPN, SSHv2) | [15-architecture-and-security](./cheatsheets/15-architecture-and-security.md) | ✅ Done |
-
-| 18 | Dec 10 (Thu) | SDN, REST APIs, JSON, Ansible/Terraform & AI/ML (v1.1) | `cheatsheets/` (Theory) | ⬜ Todo |
+| 18 | Dec 10 (Thu) | Automation & Programmability (SDN, REST API, JSON/YAML/XML, Ansible/Terraform, AI) | [16-automation-and-programmability](./cheatsheets/16-automation-and-programmability.md) | ✅ Done |
 | 19 | Dec 11 (Fri) | **Capstone Mega-Lab (10–14 CML Nodes)** | `19-enterprise-megalab` | ⬜ Todo |
 | 20 | Dec 12 (Sat) | Practice Exam #1 (120 min) & Gap Analysis | Mock Exam Log | ⬜ Todo |
 | 21 | Dec 13 (Sun) | Weak-Area Remediation & Timed Troubleshooting | `21-tshoot-drills` | ⬜ Todo |
