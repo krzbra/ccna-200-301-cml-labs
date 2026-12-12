@@ -47,11 +47,11 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 ### Week 3: IP Services, Wireless, Automation & Full Simulation
 | Day | Date | Topic | Lab / Artifact | Status |
 |---|---|---|---|---|
-| 15 | Dec 07 (Mon) | Week 2 Partial Exam (26/40), Interface Diagnostics, Voice VLAN & QoS | [13-week2-review-and-diagnostics](./cheatsheets/13-week2-review-and-diagnostics.md) | ✅ Done |
-| 16 | Dec 08 (Tue) | Wireless Fundamentals — Split-MAC, CAPWAP, FlexConnect, RF & WPA2/WPA3 | [14-wireless-fundamentals](./cheatsheets/14-wireless-fundamentals.md) | ✅ Done |
-| 17 | Dec 09 (Wed) | Network Architecture (3-Tier, Spine-Leaf, Cloud) & Enterprise Security (AAA, VPN, SSHv2) | [15-architecture-and-security](./cheatsheets/15-architecture-and-security.md) | ✅ Done |
-| 18 | Dec 10 (Thu) | Automation & Programmability (SDN, REST API, JSON/YAML/XML, Ansible/Terraform, AI) | [16-automation-and-programmability](./cheatsheets/16-automation-and-programmability.md) | ✅ Done |
-| 19 | Dec 11 (Fri) | **Capstone Mega-Lab (10–14 CML Nodes)** | `19-enterprise-megalab` | ⬜ Todo |
+| 15 | Dec 07 (Mon) | Week 2 Partial Exam (26/40), Interface Diagnostics, Voice VLAN & QoS | [15-week2-review-and-diagnostics](./cheatsheets/13-week2-review-and-diagnostics.md) | ✅ Done |
+| 16 | Dec 08 (Tue) | Wireless Fundamentals — Split-MAC, CAPWAP, FlexConnect, RF & WPA2/WPA3 | [16-wireless-fundamentals](./cheatsheets/14-wireless-fundamentals.md) | ✅ Done |
+| 17 | Dec 09 (Wed) | Network Architecture (3-Tier, Spine-Leaf, Cloud) & Enterprise Security (AAA, VPN, SSHv2) | [17-architecture-and-security](./cheatsheets/15-architecture-and-security.md) | ✅ Done |
+| 18 | Dec 10 (Thu) | Automation & Programmability (SDN, REST API, JSON/YAML/XML, Ansible/Terraform, AI) | [18-automation-and-programmability](./cheatsheets/16-automation-and-programmability.md) | ✅ Done |
+| 19 | Dec 11 (Fri) | Enterprise MEGA-LAB (10 Nodes) — L2 Security, HSRP v2 Dual-Stack + Tracking, OSPFv2/v3, PAT, DHCPv4, Extended ACL, SSHv2, NTP & Syslog | [19-enterprise-megalab](./labs/19-enterprise-megalab/README.md) · [19-megalab](./cheatsheets/19-megalab.md) | ✅ Done |
 | 20 | Dec 12 (Sat) | Practice Exam #1 (120 min) & Gap Analysis | Mock Exam Log | ⬜ Todo |
 | 21 | Dec 13 (Sun) | Weak-Area Remediation & Timed Troubleshooting | `21-tshoot-drills` | ⬜ Todo |
 
