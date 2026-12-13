@@ -53,7 +53,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 | 18 | Dec 10 (Thu) | Automation & Programmability (SDN, REST API, JSON/YAML/XML, Ansible/Terraform, AI) | [18-automation-and-programmability](./cheatsheets/16-automation-and-programmability.md) | ✅ Done |
 | 19 | Dec 11 (Fri) | Enterprise MEGA-LAB (10 Nodes) — L2 Security, HSRP v2 Dual-Stack + Tracking, OSPFv2/v3, PAT, DHCPv4, Extended ACL, SSHv2, NTP & Syslog | [19-enterprise-megalab](./labs/19-enterprise-megalab/README.md) · [19-megalab](./cheatsheets/19-megalab.md) | ✅ Done |
 | 20 | Dec 12 (Sat) | Mock Exam (150 Qs — 96/150 raw / ~70% CCNA-adjusted) & High-Yield Gap Review | [20-exam-gaps](./cheatsheets/20-exam-gaps.md) | ✅ Done |
-| 21 | Dec 13 (Sun) | Weak-Area Remediation & Timed Troubleshooting | `21-tshoot-drills` | ⬜ Todo |
+| 21 | Dec 13 (Sun) | Gap Closure, NAT/ACL CLI Syntax Drills (7/10 Quiz) & `show` Command Troubleshooting (4/4) | [21-nat-acl-tshoot](./cheatsheets/21-nat-acl-tshoot.md) | ✅ Done |
 
 ### Final Push
 | Day | Date | Topic | Lab / Artifact | Status |
