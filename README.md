@@ -58,7 +58,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 ### Final Push
 | Day | Date | Topic | Lab / Artifact | Status |
 |---|---|---|---|---|
-| 22 | Dec 14 (Mon) | Practice Exam #2 (120 min) & Pacing Check | Mock Exam Log | ⬜ Todo |
+| 22 | Dec 14 (Mon) | Final Mock Exam #2 (134/156 — 86% PASS) & High-Yield Pre-Exam Error Review | [22-final-mock-review](./cheatsheets/22-final-mock-review.md) | ✅ Done |
 | 23 | Dec 15 (Tue) | Light Quick-Reference Review & Rest | [exam-quick-reference.md](./cheatsheets/exam-quick-reference.md) | ⬜ Todo |
 
 ---
