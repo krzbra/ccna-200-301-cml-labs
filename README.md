@@ -59,7 +59,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 | Day | Date | Topic | Lab / Artifact | Status |
 |---|---|---|---|---|
 | 22 | Dec 14 (Mon) | Final Mock Exam #2 (134/156 — 86% PASS) & High-Yield Pre-Exam Error Review | [22-final-mock-review](./cheatsheets/22-final-mock-review.md) | ✅ Done |
-| 23 | Dec 15 (Tue) | Light Quick-Reference Review & Rest | [exam-quick-reference.md](./cheatsheets/exam-quick-reference.md) | ⬜ Todo |
+| 23 | Dec 15 (Tue) | Final Pre-Exam Polish — DHCP Snooping & DAI, `show` Troubleshooting Quiz (6/8) & Must-Have Infographic | [23-final-polish-cheatsheet](./cheatsheets/23-final-polish-cheatsheet.md) | ✅ Done |
 
 ---
 
