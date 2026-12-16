@@ -1,8 +1,8 @@
 # Cisco CCNA (200-301 v1.1) — CML Lab Portfolio & Study Log
 
-![Cisco CCNA](https://img.shields.io/badge/Certification-CCNA%20200--301%20v1.1-1BA0D7?style=flat-square&logo=cisco&logoColor=white)
+![CCNA Status](https://img.shields.io/badge/CCNA%20200--301-PASSED%20(Dec%202026)-brightgreen?style=for-the-badge&logo=cisco)
+![Progress](https://img.shields.io/badge/Study%20Plan-23%2F23%20Days%20(100%25)-success?style=for-the-badge)
 ![Lab Environment](https://img.shields.io/badge/Lab%20Platform-Cisco%20Modeling%20Labs%20(CML)-049FD9?style=flat-square)
-![Exam Date](https://img.shields.io/badge/Target%20Exam-Dec%2016%2C%202026-274E13?style=flat-square)
 
 Hands-on networking labs, router/switch configurations, troubleshooting notes, and CLI reference guides built during a structured 23-day sprint for the **Cisco CCNA (200-301 v1.1)** exam.
 
@@ -17,6 +17,14 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 ├── labs/                      # Individual CML labs (README, topology.yaml, configs/*.cfg)
 └── troubleshooting-log.md     # Real issues encountered during labs and root-cause fixes
 ```
+---
+
+## Certification Outcome & Repository Summary
+
+* **Result:** **PASSED** — Cisco Certified Network Associate (CCNA 200-301) on **December 16, 2026**.
+* **Study Sprint:** 23 consecutive days (**44.3 hours** logged, 100% plan completion).
+* **Hands-On Capstone:** [10-Node Dual-Stack Enterprise MEGA-LAB](./labs/19-enterprise-megalab/README.md) built and verified in **Cisco Modeling Labs (CML)** covering Rapid-PVST+, LACP, HSRP v2 Dual-Stack with Interface Tracking, OSPFv2/v3, PAT, DHCPv4 Relay, Extended ACLs, SSHv2 hardening, NTP, and Syslog.
+* **Quick Reference:** Consolidated pre-exam playbook in [exam-quick-reference.md](./exam-quick-reference.md) plus daily domain notes in [`cheatsheets/`](./cheatsheets/).
 
 ---
 
@@ -60,6 +68,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 |---|---|---|---|---|
 | 22 | Dec 14 (Mon) | Final Mock Exam #2 (134/156 — 86% PASS) & High-Yield Pre-Exam Error Review | [22-final-mock-review](./cheatsheets/22-final-mock-review.md) | ✅ Done |
 | 23 | Dec 15 (Tue) | Final Pre-Exam Polish — DHCP Snooping & DAI, `show` Troubleshooting Quiz (6/8) & Must-Have Infographic | [23-final-polish-cheatsheet](./cheatsheets/23-final-polish-cheatsheet.md) | ✅ Done |
+| Exam | Dec 16 (Wed) | **Cisco CCNA 200-301 Official Exam** — Certification Earned | [exam-quick-reference](./exam-quick-reference.md) | 🎉 Passed |
 
 ---
 
