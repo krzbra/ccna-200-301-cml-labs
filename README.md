@@ -24,7 +24,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 * **Result:** **PASSED** — Cisco Certified Network Associate (CCNA 200-301) on **December 16, 2026**.
 * **Study Sprint:** 23 consecutive days (**44.3 hours** logged, 100% plan completion).
 * **Hands-On Capstone:** [10-Node Dual-Stack Enterprise MEGA-LAB](./labs/19-enterprise-megalab/README.md) built and verified in **Cisco Modeling Labs (CML)** covering Rapid-PVST+, LACP, HSRP v2 Dual-Stack with Interface Tracking, OSPFv2/v3, PAT, DHCPv4 Relay, Extended ACLs, SSHv2 hardening, NTP, and Syslog.
-* **Quick Reference:** Consolidated pre-exam playbook in [exam-quick-reference.md](./exam-quick-reference.md) plus daily domain notes in [`cheatsheets/`](./cheatsheets/).
+* **Quick Reference:** Consolidated pre-exam playbook in [exam-quick-reference.md](./cheatsheets/exam-quick-reference.md) plus daily domain notes in [`cheatsheets/`](./cheatsheets/).
 
 ---
 
@@ -68,7 +68,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 |---|---|---|---|---|
 | 22 | Dec 14 (Mon) | Final Mock Exam #2 (134/156 — 86% PASS) & High-Yield Pre-Exam Error Review | [22-final-mock-review](./cheatsheets/22-final-mock-review.md) | ✅ Done |
 | 23 | Dec 15 (Tue) | Final Pre-Exam Polish — DHCP Snooping & DAI, `show` Troubleshooting Quiz (6/8) & Must-Have Infographic | [23-final-polish-cheatsheet](./cheatsheets/23-final-polish-cheatsheet.md) | ✅ Done |
-| Exam | Dec 16 (Wed) | **Cisco CCNA 200-301 Official Exam** — Certification Earned | [exam-quick-reference](./exam-quick-reference.md) | 🎉 Passed |
+| Exam | Dec 16 (Wed) | **Cisco CCNA 200-301 Official Exam** — Certification Earned | [exam-quick-reference](./cheatsheets/exam-quick-reference.md) | 🎉 Passed |
 
 ---
 
@@ -76,7 +76,24 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 - [01 — IOS Basics & SSHv2](./cheatsheets/01-ios-basics-ssh.md)
 - [02 — Layer 2 Switching, EtherChannel, STP & L2 Security](./cheatsheets/02-l2-switching-stp.md)
 - [03 — Routing, OSPFv2, IPv6 & HSRP](./cheatsheets/03-routing-ospf-ipv6.md)
-- [04 — ACLs, NAT/PAT & IP Services](./cheatsheets/04-acl-nat-services.md)
+- [04 — Intervlan Routing](./cheatsheets/04-intervlan-routing.md)
+- [05 - Static Routing](./cheatsheets/05-static-routing.md)
+- [06 - OSPF Single Area](./cheatsheets/06-ospf-single-area.md)
+- [07 - IPv6 Addressing, SLACC](./cheatsheets/07-ipv6-addressing-slaac.md)
+- [08 - IPv6 Routing, OSPFv3](./cheatsheets/08-ipv6-routing-ospfv3.md)
+- [09 - FHRP, HSRP](./cheatsheets/09-fhrp-hsrp.md)
+- [10 - ACL Filtering](./cheatsheets/10-acl-filtering.md)
+- [11 - NAT, PAT](./cheatsheets/11-nat-pat.md)
+- [12 - IP Services](./cheatsheets/12-ip-services.md)
+- [13 - Week 2 Review](./cheatsheets/week_2_review_diagnostics_exam_traps_cheat_sheet.md)
+- [14 - Wireless Fundamentals](./cheatsheets/14-wireless-fundamentals.md)
+- [15 - Architecture and Security](./cheatsheets/15-architecture-and-security.md)
+- [16 - Automation and Programmability](./cheatsheets/16-automation-and-programmability.md)
+- [19 - 10-Node Dual-Stack Enterprise MEGA-LAB](./cheatsheets/19-megalab.md)
+- [20 - Exam Gaps](./cheatsheets/20-exam-gaps.md)
+- [21 - NAT and ACL Troubleshoot](./cheatsheets/21-nat-acl-tshoot.md)
+- [22 - Final Mock Review](./cheatsheets/22-final-mock-review.md)
+- [23 - Final polish Cheatsheet](./cheatsheets/23-final-polish-cheatsheet.md)
 - [Exam Quick Reference (AD, Timers, Ports, Syslog, IPv6)](./cheatsheets/exam-quick-reference.md)
 
 ## Lab Environment
