@@ -55,7 +55,7 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 ### Week 3: IP Services, Wireless, Automation & Full Simulation
 | Day | Date | Topic | Lab / Artifact | Status |
 |---|---|---|---|---|
-| 15 | Dec 07 (Mon) | Week 2 Partial Exam (26/40), Interface Diagnostics, Voice VLAN & QoS | [15-week2-review-and-diagnostics](./cheatsheets/13-week2-review-and-diagnostics.md) | ✅ Done |
+| 15 | Dec 07 (Mon) | Week 2 Partial Exam (26/40), Interface Diagnostics, Voice VLAN & QoS | [15-week2-review-and-diagnostics](./cheatsheets/week_2_review_diagnostics_exam_traps_cheat_sheet.md) | ✅ Done |
 | 16 | Dec 08 (Tue) | Wireless Fundamentals — Split-MAC, CAPWAP, FlexConnect, RF & WPA2/WPA3 | [16-wireless-fundamentals](./cheatsheets/14-wireless-fundamentals.md) | ✅ Done |
 | 17 | Dec 09 (Wed) | Network Architecture (3-Tier, Spine-Leaf, Cloud) & Enterprise Security (AAA, VPN, SSHv2) | [17-architecture-and-security](./cheatsheets/15-architecture-and-security.md) | ✅ Done |
 | 18 | Dec 10 (Thu) | Automation & Programmability (SDN, REST API, JSON/YAML/XML, Ansible/Terraform, AI) | [18-automation-and-programmability](./cheatsheets/16-automation-and-programmability.md) | ✅ Done |
@@ -75,11 +75,11 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 ## CLI Cheatsheets
 - [01 — IOS Basics & SSHv2](./cheatsheets/01-ios-basics-ssh.md)
 - [02 — Layer 2 Switching, EtherChannel, STP & L2 Security](./cheatsheets/02-l2-switching-stp.md)
-- [03 — Routing, OSPFv2, IPv6 & HSRP](./cheatsheets/03-routing-ospf-ipv6.md)
+- [03 — Layer 2 Security](./cheatsheets/03-l2-security.md)
 - [04 — Intervlan Routing](./cheatsheets/04-intervlan-routing.md)
 - [05 - Static Routing](./cheatsheets/05-static-routing.md)
 - [06 - OSPF Single Area](./cheatsheets/06-ospf-single-area.md)
-- [07 - IPv6 Addressing, SLACC](./cheatsheets/07-ipv6-addressing-slaac.md)
+- [07 - IPv6 Addressing, SLAAC](./cheatsheets/07-ipv6-addressing-slaac.md)
 - [08 - IPv6 Routing, OSPFv3](./cheatsheets/08-ipv6-routing-ospfv3.md)
 - [09 - FHRP, HSRP](./cheatsheets/09-fhrp-hsrp.md)
 - [10 - ACL Filtering](./cheatsheets/10-acl-filtering.md)
@@ -99,3 +99,12 @@ Hands-on networking labs, router/switch configurations, troubleshooting notes, a
 ## Lab Environment
 - **Platform:** Cisco Modeling Labs (CML Personal, up to 20 nodes)
 - **Images Used:** `IOSv`, `IOSvL2`, `Alpine Linux`
+
+
+## Disclaimer
+
+This repository is an independent educational portfolio documenting my personal CCNA preparation and hands-on networking practice.
+
+All labs are intended for isolated simulation environments. Any example credentials are for laboratory use only and must not be reused in production.
+
+This project is not affiliated with or endorsed by Cisco. It does not contain actual certification exam questions or unauthorized exam dumps.

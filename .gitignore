@@ -4,6 +4,7 @@ Thumbs.db
 
 # Editor / IDE
 .vscode/
+.idea/
 *.swp
 *.swo
 
@@ -11,3 +12,28 @@ Thumbs.db
 *.tmp
 *.bak
 *.log
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+secrets/
+credentials/
+
+# Virtual machines and Cisco images
+*.qcow2
+*.vmdk
+*.vdi
+*.ova
+*.iso
+*.bin
+
+# Local captures
+*.pcap
+*.pcapng
